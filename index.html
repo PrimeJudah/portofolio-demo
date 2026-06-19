@@ -1,0 +1,999 @@
+l<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fay Kendi — Caregiver Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --teal-50: #E1F5EE;
+  --teal-100: #9FE1CB;
+  --teal-200: #5DCAA5;
+  --teal-400: #1D9E75;
+  --teal-600: #0F6E56;
+  --teal-800: #085041;
+  --teal-900: #04342C;
+  --gray-50: #F1EFE8;
+  --gray-100: #D3D1C7;
+  --gray-200: #B4B2A9;
+  --gray-400: #888780;
+  --gray-600: #5F5E5A;
+  --gray-800: #444441;
+  --gray-900: #2C2C2A;
+  --white: #ffffff;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --trans: 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--gray-900);
+  background: var(--white);
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.5rem;
+  height: 64px;
+  background: rgba(255,255,255,0.93);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  transition: box-shadow var(--trans);
+}
+nav.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,0.07); }
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.25rem;
+  color: var(--teal-800);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-size: 0.875rem;
+  color: var(--gray-600);
+  text-decoration: none;
+  position: relative;
+  transition: color var(--trans);
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0; right: 0;
+  height: 1.5px;
+  background: var(--teal-400);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--trans);
+}
+.nav-links a:hover { color: var(--teal-600); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-cta {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--white);
+  background: var(--teal-600);
+  border: none;
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: background var(--trans), transform var(--trans);
+}
+.nav-cta:hover { background: var(--teal-800); transform: translateY(-1px); }
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 22px; height: 2px;
+  background: var(--gray-800);
+  border-radius: 2px;
+  transition: var(--trans);
+}
+
+/* MOBILE MENU */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 64px; left: 0; right: 0; bottom: 0;
+  background: rgba(255,255,255,0.98);
+  backdrop-filter: blur(12px);
+  z-index: 99;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--trans);
+}
+.mobile-menu.open { display: flex; opacity: 1; pointer-events: all; }
+.mobile-menu a {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.75rem;
+  color: var(--gray-900);
+  text-decoration: none;
+  transition: color var(--trans);
+}
+.mobile-menu a:hover { color: var(--teal-600); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 8rem 2.5rem 5rem;
+  gap: 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal-600);
+  background: var(--teal-50);
+  padding: 0.35rem 0.9rem;
+  border-radius: 100px;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fadeUp 0.6s 0.2s forwards;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--teal-400);
+}
+.hero-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.8rem, 5vw, 4.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--gray-900);
+  margin-bottom: 1.1rem;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fadeUp 0.6s 0.35s forwards;
+}
+.hero-name em { font-style: italic; color: var(--teal-600); }
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--gray-600);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fadeUp 0.6s 0.5s forwards;
+}
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fadeUp 0.6s 0.65s forwards;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--teal-600);
+  color: var(--white);
+  padding: 0.8rem 1.75rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: none; cursor: pointer;
+  transition: background var(--trans), transform var(--trans);
+}
+.btn-primary:hover { background: var(--teal-800); transform: translateY(-2px); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  color: var(--gray-800);
+  padding: 0.8rem 1.75rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  text-decoration: none;
+  border: 1px solid var(--gray-200);
+  transition: border-color var(--trans), color var(--trans), transform var(--trans);
+  cursor: pointer;
+}
+.btn-secondary:hover { border-color: var(--teal-400); color: var(--teal-600); transform: translateY(-2px); }
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2.5rem;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fadeUp 0.6s 0.8s forwards;
+}
+.stat { display: flex; flex-direction: column; }
+.stat-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.7rem;
+  color: var(--gray-900);
+  line-height: 1;
+}
+.stat-label { font-size: 0.75rem; color: var(--gray-400); margin-top: 0.2rem; }
+.stat-divider { width: 1px; background: var(--gray-100); align-self: stretch; }
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  animation: fadeIn 0.9s 0.5s forwards;
+}
+.avatar-wrap { position: relative; width: 360px; height: 360px; }
+.avatar-circle {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background: var(--teal-50);
+  border: 2px solid var(--teal-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Serif Display', serif;
+  font-size: 6.5rem;
+  color: var(--teal-600);
+  letter-spacing: -0.05em;
+}
+.avatar-badge {
+  position: absolute;
+  bottom: 24px; right: -16px;
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius-lg);
+  padding: 0.9rem 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+.badge-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--teal-400);
+  flex-shrink: 0;
+}
+.badge-text { font-size: 0.8rem; color: var(--gray-600); line-height: 1.35; }
+.badge-text strong { display: block; color: var(--gray-900); font-weight: 500; }
+
+/* SECTIONS */
+section { padding: 6rem 2.5rem; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-label {
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal-600);
+  margin-bottom: 0.6rem;
+}
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  letter-spacing: -0.02em;
+  color: var(--gray-900);
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+
+/* ABOUT */
+#about { background: var(--gray-50); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+  margin-top: 3.5rem;
+}
+.about-body p {
+  font-size: 1rem;
+  color: var(--gray-600);
+  line-height: 1.85;
+  margin-bottom: 1.25rem;
+}
+.about-body p:last-child { margin-bottom: 0; }
+.about-values { display: flex; flex-direction: column; gap: 1rem; }
+.value-card {
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  transition: border-color var(--trans), transform var(--trans);
+}
+.value-card:hover { border-color: var(--teal-100); transform: translateX(4px); }
+.value-icon {
+  width: 40px; height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--teal-50);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.15rem;
+}
+.value-body h4 { font-size: 0.93rem; font-weight: 500; color: var(--gray-900); margin-bottom: 0.2rem; }
+.value-body p { font-size: 0.83rem; color: var(--gray-400); line-height: 1.6; }
+
+/* SKILLS */
+#skills { background: var(--white); }
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.15rem;
+  margin-top: 3.5rem;
+}
+.skill-card {
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  background: var(--white);
+  opacity: 0;
+  transform: translateY(24px);
+  transition: border-color var(--trans), transform var(--trans), box-shadow var(--trans);
+}
+.skill-card.visible { opacity: 1; transform: translateY(0); }
+.skill-card:hover { border-color: var(--teal-200); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(15,110,86,0.08); }
+.skill-icon {
+  width: 44px; height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--teal-50);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+.skill-card h3 { font-size: 0.93rem; font-weight: 500; color: var(--gray-900); margin-bottom: 0.5rem; }
+.skill-card p { font-size: 0.82rem; color: var(--gray-400); line-height: 1.65; }
+
+/* EXPERIENCE */
+#experience { background: var(--gray-50); }
+.timeline {
+  margin-top: 3.5rem;
+  position: relative;
+  padding-left: 1.75rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 8px; bottom: 0; left: 0;
+  width: 1px;
+  background: var(--gray-100);
+}
+.timeline-item {
+  position: relative;
+  padding: 0 0 2.5rem 2rem;
+  opacity: 0;
+  transform: translateX(-14px);
+}
+.timeline-item.visible { opacity: 1; transform: translateX(0); transition: opacity 0.5s ease, transform 0.5s ease; }
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -4px; top: 6px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--teal-400);
+  border: 2px solid var(--gray-50);
+  box-shadow: 0 0 0 2px var(--teal-100);
+}
+.timeline-period { font-size: 0.73rem; color: var(--teal-600); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.3rem; }
+.timeline-role { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: var(--gray-900); margin-bottom: 0.2rem; }
+.timeline-org { font-size: 0.83rem; color: var(--gray-400); margin-bottom: 0.75rem; }
+.timeline-body { font-size: 0.9rem; color: var(--gray-600); line-height: 1.75; }
+.timeline-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.85rem; }
+.tag {
+  font-size: 0.71rem;
+  color: var(--teal-800);
+  background: var(--teal-50);
+  padding: 0.25rem 0.7rem;
+  border-radius: 100px;
+  font-weight: 500;
+}
+
+/* CERTIFICATIONS */
+#certifications { background: var(--white); }
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+  margin-top: 3.5rem;
+}
+.cert-card {
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.7rem;
+  opacity: 0;
+  transform: scale(0.94);
+  transition: border-color var(--trans), transform var(--trans);
+}
+.cert-card.visible { opacity: 1; transform: scale(1); }
+.cert-card:hover { border-color: var(--teal-200); transform: translateY(-3px); }
+.cert-badge {
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  background: var(--teal-50);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.35rem;
+}
+.cert-card h4 { font-size: 0.87rem; font-weight: 500; color: var(--gray-900); line-height: 1.4; }
+.cert-card span { font-size: 0.73rem; color: var(--gray-400); }
+
+/* PHILOSOPHY */
+#philosophy {
+  background: var(--teal-900);
+  padding: 7rem 2.5rem;
+}
+.philosophy-inner { max-width: 860px; margin: 0 auto; text-align: center; }
+.philosophy-quote {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.5rem, 3.2vw, 2.3rem);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--teal-100);
+  margin-bottom: 1.75rem;
+  padding: 0 2rem;
+  position: relative;
+}
+.philosophy-quote::before {
+  content: '\201C';
+  font-size: 5rem;
+  color: var(--teal-600);
+  position: absolute;
+  top: -2rem; left: 0;
+  line-height: 1;
+}
+.philosophy-attr { font-size: 0.82rem; color: var(--teal-400); letter-spacing: 0.1em; text-transform: uppercase; }
+.philosophy-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 4rem;
+}
+.pillar {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  text-align: left;
+}
+.pillar-num { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--teal-600); line-height: 1; margin-bottom: 0.75rem; }
+.pillar h4 { font-size: 0.92rem; font-weight: 500; color: var(--teal-100); margin-bottom: 0.4rem; }
+.pillar p { font-size: 0.81rem; color: var(--teal-200); line-height: 1.65; opacity: 0.85; }
+
+/* CONTACT */
+#contact { background: var(--gray-50); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  margin-top: 3.5rem;
+  align-items: start;
+}
+.contact-info h3 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--gray-900); margin-bottom: 0.85rem; }
+.contact-info p { font-size: 0.93rem; color: var(--gray-600); line-height: 1.8; margin-bottom: 2rem; }
+.contact-links { display: flex; flex-direction: column; gap: 0.65rem; }
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.9rem;
+  color: var(--gray-700, #5F5E5A);
+  text-decoration: none;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  transition: border-color var(--trans), color var(--trans), transform var(--trans);
+}
+.contact-link:hover { border-color: var(--teal-400); color: var(--teal-600); transform: translateX(4px); }
+.contact-link svg { width: 16px; height: 16px; flex-shrink: 0; stroke: currentColor; fill: none; }
+.contact-form { display: flex; flex-direction: column; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-group label { font-size: 0.82rem; font-weight: 500; color: var(--gray-800); }
+.form-group input,
+.form-group textarea {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--gray-900);
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  outline: none;
+  transition: border-color var(--trans), box-shadow var(--trans);
+  resize: none;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--teal-400);
+  box-shadow: 0 0 0 3px rgba(29,158,117,0.1);
+}
+.form-group textarea { min-height: 120px; }
+.form-submit {
+  align-self: flex-start;
+  background: var(--teal-600);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0.8rem 1.75rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--trans), transform var(--trans);
+}
+.form-submit:hover { background: var(--teal-800); transform: translateY(-2px); }
+
+/* FOOTER */
+footer {
+  padding: 2rem 2.5rem;
+  border-top: 1px solid var(--gray-100);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+footer p { font-size: 0.8rem; color: var(--gray-400); }
+footer a { color: var(--teal-600); text-decoration: none; }
+
+/* ANIMATIONS */
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 7rem 1.5rem 4rem;
+    gap: 3rem;
+    text-align: center;
+  }
+  .hero-text { max-width: 100%; }
+  .hero-actions { justify-content: center; }
+  .hero-stats { justify-content: center; }
+  .hero-visual { order: -1; }
+  .avatar-wrap { width: 250px; height: 250px; }
+  .avatar-circle { font-size: 4.5rem; }
+  .avatar-badge { bottom: 12px; right: -8px; }
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .philosophy-pillars { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .hamburger { display: flex; }
+}
+@media (max-width: 600px) {
+  section { padding: 4rem 1.25rem; }
+  nav { padding: 0 1.25rem; }
+  .hero { padding: 6rem 1.25rem 3rem; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .certs-grid { grid-template-columns: 1fr 1fr; }
+  .avatar-badge { display: none; }
+  .philosophy-quote { padding: 0 1rem; font-size: 1.4rem; }
+  footer { padding: 1.5rem 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#home" class="nav-logo">Fay Kendi</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in touch</a>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mob-link">About</a>
+  <a href="#skills" class="mob-link">Skills</a>
+  <a href="#experience" class="mob-link">Experience</a>
+  <a href="#certifications" class="mob-link">Certifications</a>
+  <a href="#contact" class="mob-link">Contact</a>
+</div>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Professional caregiver &amp; patient advocate</div>
+    <h1 class="hero-name">Fay<br><em>Kendi</em></h1>
+    <p class="hero-desc">
+      Compassionate, certified caregiver dedicated to delivering dignified, evidence-based care. Bringing warmth, clinical skill, and a genuine passion for improving the lives of every patient served.
+    </p>
+    <div class="hero-actions">
+      <a href="#experience" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6" stroke-linecap="round"/></svg>
+        View my work
+      </a>
+      <a href="#contact" class="btn-secondary">Get in touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">ADLs</span>
+        <span class="stat-label">Daily care expertise</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">CPR</span>
+        <span class="stat-label">Emergency certified</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">24/7</span>
+        <span class="stat-label">Patient commitment</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="avatar-wrap">
+      <div class="avatar-circle">FK</div>
+      <div class="avatar-badge">
+        <div class="badge-dot"></div>
+        <div class="badge-text">
+          <strong>Available for care</strong>
+          Level II certified
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-label">About me</p>
+    <h2 class="section-title">Care rooted in<br>compassion &amp; dignity</h2>
+    <div class="about-grid">
+      <div class="about-body">
+        <p>My calling to caregiving grew from a deeply personal place — witnessing first-hand how the quality of care shapes not just health outcomes, but the entire experience of being human during moments of vulnerability. That insight drives every shift.</p>
+        <p>I hold a Level II Professional Caregiver certification through JP International Examinations, bringing together rigorous clinical training with a philosophy grounded in empathy, cultural sensitivity, and the belief that every patient deserves to be seen as a whole person.</p>
+        <p>From assisting with daily living activities to monitoring vital signs and providing emotional support for families navigating difficult moments, each responsibility is approached with the same care I would bring to someone I love.</p>
+      </div>
+      <div class="about-values">
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <div class="value-body">
+            <h4>Dignity first</h4>
+            <p>Every patient deserves privacy, respect, and autonomy regardless of their condition or circumstance.</p>
+          </div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🧠</div>
+          <div class="value-body">
+            <h4>Reflective practice</h4>
+            <p>I use structured reflection — Gibbs' Cycle — to grow from each experience and continuously sharpen my care.</p>
+          </div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">👨‍👩‍👧</div>
+          <div class="value-body">
+            <h4>Family-centered</h4>
+            <p>Supporting families with education, honest communication, and emotional presence is central to holistic care.</p>
+          </div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">📋</div>
+          <div class="value-body">
+            <h4>Rigorous documentation</h4>
+            <p>Accurate, timely records protect patients and ensure continuity of care across every handover.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <p class="section-label">Clinical competencies</p>
+    <h2 class="section-title">What I bring to every<br>patient interaction</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🛁</div>
+        <h3>Activities of daily living</h3>
+        <p>Bathing, personal hygiene, dressing, oral care, toileting, and grooming — delivered with dignity and respect for privacy.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🚶</div>
+        <h3>Mobility &amp; transfers</h3>
+        <p>Safe transferring, gait belt usage, wheelchair assistance, and ambulation support to reduce fall risk.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💓</div>
+        <h3>Vital signs monitoring</h3>
+        <p>Blood pressure, pulse, respiration rate, temperature, and SpO2 — with timely reporting of any abnormalities.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🧼</div>
+        <h3>Infection control</h3>
+        <p>Hand hygiene protocols, PPE usage and disposal, safe patient handling, and basic wound care.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💬</div>
+        <h3>Therapeutic communication</h3>
+        <p>Active listening, empathy in practice, culturally sensitive dialogue with patients, families, and care teams.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🚨</div>
+        <h3>Emergency response</h3>
+        <p>CPR and BLS proficiency, choking response, fall protocols, and emergency identification — calm under pressure.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📝</div>
+        <h3>Documentation</h3>
+        <p>Patient chart recording, care plan documentation, log book maintenance, and structured handover protocols.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🩺</div>
+        <h3>Clinical support</h3>
+        <p>Glucose monitoring, catheter care, medication reminders and observation, and team reporting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <p class="section-label">Experience</p>
+    <h2 class="section-title">A record built on<br>real patient care</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-period">Clinical placement</div>
+        <div class="timeline-role">Hospital attachment caregiver</div>
+        <div class="timeline-org">Approved healthcare facility — Level II supervised practice</div>
+        <div class="timeline-body">Completed minimum two months of continuous hospital attachment under a registered nurse. Assisted 6–8 patients per shift with morning ADLs, monitored and recorded vital signs, supported post-operative patients with safe mobility and transfers, provided emotional support to patients and families, and maintained accurate daily documentation.</div>
+        <div class="timeline-tags">
+          <span class="tag">ADL assistance</span>
+          <span class="tag">Vital signs</span>
+          <span class="tag">Post-op care</span>
+          <span class="tag">Patient documentation</span>
+          <span class="tag">Family support</span>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Community care project</div>
+        <div class="timeline-role">Community-based patient caregiver</div>
+        <div class="timeline-org">Local community — supervised home-based care</div>
+        <div class="timeline-body">Conducted a full health assessment, developed an individualized care plan, and delivered regular caregiving support with strict confidentiality and informed consent. Produced a full professional report covering assessment findings, interventions, outcomes, and ethical considerations.</div>
+        <div class="timeline-tags">
+          <span class="tag">Health assessment</span>
+          <span class="tag">Care planning</span>
+          <span class="tag">Patient consent</span>
+          <span class="tag">Home care</span>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Volunteer care</div>
+        <div class="timeline-role">Volunteer caregiver</div>
+        <div class="timeline-org">Healthcare &amp; senior care facilities</div>
+        <div class="timeline-body">Voluntarily assisted nursing staff with daily tasks, interacted with patients to enhance well-being, and participated in recreational activities for residents — demonstrating genuine commitment to caregiving beyond formal requirements.</div>
+        <div class="timeline-tags">
+          <span class="tag">Volunteer service</span>
+          <span class="tag">Patient well-being</span>
+          <span class="tag">Nursing support</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-inner">
+    <p class="section-label">Credentials</p>
+    <h2 class="section-title">Certified and ready<br>to deliver excellent care</h2>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-badge">🏅</div>
+        <h4>JP Level II Caregiver</h4>
+        <span>JP International Examinations</span>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">❤️</div>
+        <h4>CPR Certified</h4>
+        <span>Cardiopulmonary resuscitation</span>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">🩺</div>
+        <h4>First Aid</h4>
+        <span>Emergency first response</span>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">🫀</div>
+        <h4>Basic Life Support</h4>
+        <span>BLS — clinical grade</span>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">🧠</div>
+        <h4>Dementia Care</h4>
+        <span>Specialist cognitive care training</span>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">💪</div>
+        <h4>Manual Handling</h4>
+        <span>Safe patient lifting &amp; transfer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY BANNER -->
+<section id="philosophy" style="background:var(--teal-900);padding:7rem 2.5rem;">
+  <div class="philosophy-inner">
+    <blockquote class="philosophy-quote">
+      Every patient is someone's entire world. I carry that with me on every shift, in every interaction, and in every decision I make on their behalf.
+    </blockquote>
+    <p class="philosophy-attr">— Fay Kendi, caregiving philosophy</p>
+    <div class="philosophy-pillars">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <h4>Compassion above procedure</h4>
+        <p>Clinical skills matter, but sometimes what a patient needs most is a calm presence, a listening ear, or a hand to hold.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <h4>Growth through reflection</h4>
+        <p>Every experience — the challenging ones especially — is an opportunity to learn, adapt, and become a better caregiver.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <h4>Integrity in everything</h4>
+        <p>Patient confidentiality, honest documentation, and professional boundaries are not negotiable — they are foundational.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-label">Let's connect</p>
+    <h2 class="section-title">Ready to work together?</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Reach out directly</h3>
+        <p>Whether you are a healthcare facility, a family seeking in-home care, or a fellow professional — I would love to hear from you.</p>
+        <div class="contact-links">
+          <a href="mailto:fay.kendi@email.com" class="contact-link">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round"/></svg>
+            fay.kendi@email.com
+          </a>
+          <a href="tel:+254700000000" class="contact-link">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round"/></svg>
+            +254 700 000 000
+          </a>
+          <a href="#" class="contact-link">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round"/></svg>
+            Nairobi, Kenya
+          </a>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-group">
+          <label for="cname">Your name</label>
+          <input type="text" id="cname" placeholder="Jane Doe">
+        </div>
+        <div class="form-group">
+          <label for="cemail">Email address</label>
+          <input type="email" id="cemail" placeholder="jane@example.com">
+        </div>
+        <div class="form-group">
+          <label for="cmsg">Message</label>
+          <textarea id="cmsg" placeholder="Tell me about the care role or opportunity..."></textarea>
+        </div>
+        <button class="form-submit" id="formBtn">Send message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Fay Kendi · Level II Certified Caregiver</p>
+  <p>Built with care · <a href="#home">Back to top ↑</a></p>
+</footer>
+
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  mobileMenu.classList.toggle('open');
+});
+document.querySelectorAll('.mob-link').forEach(l => {
+  l.addEventListener('click', () => mobileMenu.classList.remove('open'));
+});
+
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      const delay = parseInt(entry.target.dataset.delay || 0);
+      setTimeout(() => entry.target.classList.add('visible'), delay);
+      obs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.skill-card').forEach((el, i) => {
+  el.dataset.delay = (i % 4) * 90;
+  obs.observe(el);
+});
+document.querySelectorAll('.timeline-item').forEach((el, i) => {
+  el.dataset.delay = i * 120;
+  obs.observe(el);
+});
+document.querySelectorAll('.cert-card').forEach((el, i) => {
+  el.dataset.delay = i * 70;
+  obs.observe(el);
+});
+
+document.getElementById('formBtn').addEventListener('click', () => {
+  const btn = document.getElementById('formBtn');
+  btn.textContent = 'Message sent ✓';
+  btn.style.background = 'var(--teal-800)';
+  setTimeout(() => {
+    btn.textContent = 'Send message';
+    btn.style.background = '';
+  }, 3000);
+});
+</script>
+</body>
+</html>
